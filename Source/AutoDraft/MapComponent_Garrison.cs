@@ -135,8 +135,8 @@ namespace AutoDraft
 
                 // Also handle downed enemies during active combat
                 // Soldiers not engaged with standing threats can finish off downed enemies
-                if (downedHostiles)
-                    FinishOffDowned();
+               // if (downedHostiles)
+                //    FinishOffDowned();
             }
             else if (!standingThreats && downedHostiles)
             {
