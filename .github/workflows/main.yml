@@ -1,0 +1,24 @@
+yaml
+name: Build RimWorld Mod
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Add RimWorld Packages
+        run: |
+          dotnet new nugetconfig
+          dotnet nuget add source https://nuget.org -n nuget.org
+      - name: Build DLL
+        run: dotnet build -c Release
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: Compiled-DLL
+          path: '**/*.dll'
