@@ -11,7 +11,7 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Build DLL
-        run: dotnet build -c Release
+        run: Get-ChildItem -Recurse -Filter *.csproj | ForEach-Object { dotnet build $_.FullName -c Release }
       - name: Upload DLL
         uses: actions/upload-artifact@v4
         with:
